@@ -124,7 +124,7 @@ function normalizeSupabaseUrl(raw: string): string {
     return '';
   }
 
-  // Bare Supabase project ref (e.g. yiehvchcqntydphghmlw)
+  // Bare Supabase project ref
   if (/^[a-z0-9]{16,32}$/i.test(cleaned)) {
     return `https://${cleaned.toLowerCase()}.supabase.co`;
   }
@@ -135,11 +135,11 @@ function normalizeSupabaseUrl(raw: string): string {
     return `https://${dashboardMatch[1].toLowerCase()}.supabase.co`;
   }
 
-  // Host without protocol (e.g. yiehvchcqntydphghmlw.supabase.co)
+  // Host without protocol
   const withProtocol = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
   try {
     const parsed = new URL(withProtocol);
-    // Missing .supabase.co suffix (e.g. https://yiehvchcqntydphghmlw)
+    // Missing .supabase.co suffix
     if (!parsed.hostname.includes('.') && /^[a-z0-9]{16,32}$/i.test(parsed.hostname)) {
       return `https://${parsed.hostname.toLowerCase()}.supabase.co`;
     }
