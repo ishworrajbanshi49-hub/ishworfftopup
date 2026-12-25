@@ -1,0 +1,6 @@
+{
+  "name": "Ishwor FF Topup",
+  "description": "Instant Free Fire Diamonds, PUBG Mobile UC, TikTok Coins, and Facebook Stars top-up store for Nepal with eSewa payment and owner order verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
