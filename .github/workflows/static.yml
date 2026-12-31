@@ -29,8 +29,11 @@ jobs:
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps --force
-
-      - name: Build static site
+        env:
+           ${{VITE_SUPABASE_URL=yiehvchcqntydphghmlw}}
+           ${{VITE_SUPABASE_ANON-KEY=sb_publishable_CLmviPP4NJ25VL5H_e6cHw_xhhtCWfg}}
+           
+           - name: Build static site
         run: npm run build
 
       - name: Prepare GitHub Pages output
