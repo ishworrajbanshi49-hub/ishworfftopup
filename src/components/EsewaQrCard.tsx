@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {Check, Copy} from 'lucide-react';
 import {formatNpr} from '../shared/catalog.ts';
 
-const DEFAULT_ESEWA_QR_IMAGE = '/assets/aistudio/IMG_5885_3692fbe5.jpeg';
+const DEFAULT_ESEWA_QR_IMAGE = './assets/aistudio/IMG_5885_3692fbe5.jpeg';
 
 interface EsewaQrCardProps {
   esewaNumber: string;

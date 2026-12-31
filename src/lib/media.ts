@@ -1,15 +1,15 @@
 import type {PlatformId, VisualKind} from '../shared/types.ts';
 
-export const HERO_BANNER_IMAGE = '/src/assets/images/hero_gaming_showcase_1798173174278.jpg';
+export const HERO_BANNER_IMAGE = './src/assets/images/hero_gaming_showcase_1798173174278.jpg';
 
 export const PLATFORM_MEDIA: Record<PlatformId, string> = {
-  freefire: '/src/assets/images/game_freefire_diamonds_1798173174516.jpg',
-  pubg: '/src/assets/images/game_pubg_uc_1798173172886.jpg',
-  tiktok: '/src/assets/images/game_tiktok_coins_1798173174547.jpg',
-  facebook: '/src/assets/images/game_facebook_stars_1798173174512.jpg',
+  freefire: './src/assets/images/game_freefire_diamonds_1798173174516.jpg',
+  pubg: './src/assets/images/game_pubg_uc_1798173172886.jpg',
+  tiktok: './src/assets/images/game_tiktok_coins_1798173174547.jpg',
+  facebook: './src/assets/images/game_facebook_stars_1798173174512.jpg',
 };
 
-export const MEMBERSHIP_PASS_IMAGE = '/src/assets/images/pack_membership_pass_1798173176488.jpg';
+export const MEMBERSHIP_PASS_IMAGE = './src/assets/images/pack_membership_pass_1798173176488.jpg';
 
 export function getPackageImage(visual: VisualKind, platform: PlatformId): string {
   if (visual === 'membership') return MEMBERSHIP_PASS_IMAGE;

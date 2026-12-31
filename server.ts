@@ -11,7 +11,6 @@ import express from 'express';
 import type {NextFunction, Request, Response} from 'express';
 import {createClient} from '@supabase/supabase-js';
 import type {SupabaseClient} from '@supabase/supabase-js';
-import {createServer as createViteServer} from 'vite';
 import {
   BASE_PACKAGES,
   DEFAULT_ESEWA_NUMBER,
@@ -718,6 +717,11 @@ async function startServer(): Promise<void> {
     next();
   });
 
+  // Hosting health check (no secrets or PII exposed)
+  app.get('/api/health', (_req, res) => {
+    res.json({ok: true, storageMode: STORAGE_MODE});
+  });
+
   // Public store config
   app.get('/api/store', async (_req, res) => {
     try {
@@ -1110,6 +1114,7 @@ async function startServer(): Promise<void> {
 
   if (!IS_PROD) {
     process.env.DISABLE_HMR = 'true';
+    const {createServer: createViteServer} = await import('vite');
     const vite = await createViteServer({
       server: {middlewareMode: true, hmr: false, ws: false, watch: null},
       appType: 'spa',
